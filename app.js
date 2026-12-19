@@ -1,5 +1,5 @@
 "use strict";
-const VERSION = "1.0.4";
+const VERSION = "1.0.5";
 const DATA_DATE = "2026-12";
 const $ = id => document.getElementById(id);
 const store = {
@@ -41,9 +41,9 @@ function go(name) { history.pushState({ s: name, i: ++depth }, ""); show(name); 
 window.addEventListener("popstate", e => { depth = (e.state && e.state.i) || 0; show((e.state && e.state.s) || home()); });
 const home = () => (store.get("consent") ? "home" : "consent");
 
-function toast(msg) {
+function toast(msg, ms = 2200) {
   const t = $("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200);
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), ms);
 }
 
 // ---------- 음성 ----------
@@ -176,16 +176,45 @@ function renderRoutes() {
 }
 
 // ---------- 손전등 ----------
+// 뒤 카메라가 여러 개인 폰(갤럭시 등)은 플래시가 붙은 카메라를 찾아야 켜진다
+async function openTorchStream(deviceId) {
+  const st = await navigator.mediaDevices.getUserMedia({ video: deviceId ? { deviceId: { exact: deviceId } } : { facingMode: { ideal: "environment" } } });
+  const tr = st.getVideoTracks()[0];
+  const caps = tr.getCapabilities ? tr.getCapabilities() : {};
+  if (caps.torch) return { st, tr };
+  st.getTracks().forEach(t => t.stop());
+  return null;
+}
 async function torchOn() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return torchFail("이 브라우저는 카메라를 쓸 수 없어요.");
+  let found = null;
   try {
-    const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-    const tr = st.getVideoTracks()[0];
-    await tr.applyConstraints({ advanced: [{ torch: true }] });
-    S.torch = st; $("torch").classList.add("on"); store.set("camOk", true);
-  } catch {
-    torchOff(); toast("이 휴대폰에서는 손전등을 켤 수 없어요. 휴대폰 빠른 설정의 손전등을 쓰세요.");
+    const saved = store.get("torchCam");
+    if (saved) found = await openTorchStream(saved).catch(() => null);
+    if (!found) found = await openTorchStream();
+    if (!found) {
+      const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+      const back = cams.filter(d => /back|rear|후면|environment/i.test(d.label));
+      for (const d of (back.length ? back : cams)) {
+        found = await openTorchStream(d.deviceId).catch(() => null);
+        if (found) { store.set("torchCam", d.deviceId); break; }
+      }
+    }
+  } catch (e) {
+    if (e.name === "NotAllowedError") return torchFail("카메라 권한이 꺼져 있어요. 주소창 왼쪽 아이콘이나 휴대폰 설정에서 카메라를 허용해 주세요.");
+    if (e.name === "NotReadableError") return torchFail("다른 앱이 카메라를 쓰고 있어요. 그 앱을 닫고 다시 눌러 주세요.");
+    return torchFail("손전등을 켜지 못했어요 (" + e.name + ").");
+  }
+  if (!found) return torchFail("플래시가 연결된 카메라를 찾지 못했어요. 휴대폰 빠른 설정의 손전등을 쓰세요.");
+  try {
+    await found.tr.applyConstraints({ advanced: [{ torch: true }] });
+    S.torch = found.st; $("torch").classList.add("on"); store.set("camOk", true);
+  } catch (e) {
+    found.st.getTracks().forEach(t => t.stop());
+    torchFail("플래시를 켜지 못했어요 (" + e.name + "). 휴대폰 빠른 설정의 손전등을 쓰세요.");
   }
 }
+function torchFail(msg) { torchOff(); toast(msg, 4500); }
 function torchOff() {
   if (S.torch) S.torch.getTracks().forEach(t => t.stop());
   S.torch = null; $("torch").classList.remove("on");
