@@ -1,5 +1,5 @@
 "use strict";
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const DATA_DATE = "2026-12";
 const $ = id => document.getElementById(id);
 const store = {
@@ -20,7 +20,7 @@ const STEPS = [
     actions: [["대피했어요", "done", "ok"]] },
 ];
 
-const S = { data: null, step: 0, route: null, dir: "", fix: null, torch: null, wake: null, est: false };
+const S = { kind: "", hurt: "", data: null, step: 0, route: null, dir: "", fix: null, torch: null, wake: null, est: false };
 
 // ---------- 화면 전환 (뒤로가기 = 이전 화면) ----------
 function show(name) {
@@ -87,7 +87,7 @@ function locateNow() {
     const { latitude: lat, longitude: lng, accuracy } = pos.coords;
     const data = await loadData();
     const c = Geo.locate(data, lat, lng, Math.max(0.6, Math.min(accuracy / 1000, 1.5)));
-    S.fix = { c, accuracy };
+    S.fix = { c, accuracy, lat, lng };
     applyFix();
   }, err => {
     setStatus(err.code === 1 ? "위치 권한이 꺼져 있어요. 노선을 직접 골라 주세요." : "위치를 못 찾았어요. 노선을 직접 골라 주세요.");
@@ -206,7 +206,14 @@ function renderCall() {
     $("ins-sub").textContent = "번호를 등록해 두면 여기서 바로 걸 수 있어요";
   }
 }
-const reportText = () => `[고속도로 사고·고장 신고] ${S.text || "위치 확인 중"}`;
+function reportText() {
+  const lines = [`[고속도로 신고] ${S.text || "위치 확인 중"}`];
+  const st = [S.kind && "상황: " + S.kind, S.hurt && "부상자: " + S.hurt].filter(Boolean).join(" / ");
+  if (st) lines.push(st);
+  lines.push("가드레일 밖으로 대피함");
+  if (S.fix && S.fix.lat) lines.push(`GPS ${S.fix.lat.toFixed(5)}, ${S.fix.lng.toFixed(5)}`);
+  return lines.join("\n");
+}
 const familyText = () => `고속도로에서 사고·고장으로 차를 세우고 가드레일 밖으로 대피했어요. 위치: ${S.text || "확인 중"}`;
 
 async function share() {
@@ -257,7 +264,12 @@ document.addEventListener("click", async e => {
   else if (act === "pick") { $("km-int").value = ""; $("km-dec").value = ""; S.est = false; $("est-note").hidden = true; setRoute(el.dataset.route); history.back(); }
   else if (act === "photo") go("photo");
   else if (act === "torch") S.torch ? torchOff() : torchOn();
-  else if (act === "sms") location.href = "sms:?body=" + encodeURIComponent(reportText());
+  else if (act === "sms") location.href = "sms:112?body=" + encodeURIComponent(reportText());
+  else if (act === "chip") {
+    const key = el.parentElement.dataset.key, v = S[key] === el.dataset.v ? "" : el.dataset.v;
+    S[key] = v;
+    el.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  }
   else if (act === "share") share();
   else if (act === "home") { if (depth) history.go(-depth); else show("home"); }
   else if (act === "perm-geo") navigator.geolocation.getCurrentPosition(() => renderPrep(), () => renderPrep(), { timeout: 15000 });

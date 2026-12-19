@@ -112,10 +112,14 @@
     <a class="call" href="tel:119"><div><b>119</b><span>부상·화재·구조</span></div><svg><use href="#i-phone"/></svg></a>
     <a class="call" href="tel:15882504"><div><b>1588-2504 도로공사</b><span>가까운 톨게이트·휴게소·졸음쉼터까지 무료 견인 · 24시간</span><em>민자고속도로는 운영사 콜센터로 안내될 수 있어요</em></div><svg><use href="#i-phone"/></svg></a>
     <a class="call" id="ins-call" href="#"><div><b id="ins-name">내 보험 긴급출동</b><span id="ins-sub">안전지대에서 정비소까지</span></div><svg><use href="#i-phone"/></svg></a>
-    <div class="row2">
-      <button class="btn" data-act="sms"><svg><use href="#i-message"/></svg>문자로 신고</button>
-      <button class="btn" data-act="share"><svg><use href="#i-share"/></svg>가족에게 알리기</button>
+    <div class="card sms-card">
+      <b class="card-title">말로 하기 어려우면 112 문자 신고</b>
+      <div class="chips" data-key="kind"><span>상황</span><button data-act="chip" data-v="사고">사고</button><button data-act="chip" data-v="고장">고장</button></div>
+      <div class="chips" data-key="hurt"><span>부상자</span><button data-act="chip" data-v="있음">있음</button><button data-act="chip" data-v="없음">없음</button></div>
+      <button class="btn primary block" data-act="sms"><svg><use href="#i-message"/></svg>112 문자 신고</button>
+      <p class="hint center" style="margin:8px 0 0">문자 앱이 내용이 채워진 채로 열려요. 전송을 눌러야 신고됩니다.</p>
     </div>
+    <button class="btn block" data-act="share"><svg><use href="#i-share"/></svg>가족에게 알리기</button>
     <button class="btn ghost block" data-go="after">대피한 뒤 할 일 보기<svg><use href="#i-chevron-right"/></svg></button>
   </div>
 </section>
