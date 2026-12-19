@@ -1,0 +1,19 @@
+{
+  "name": "싹다대피 - 고속도로 사고·고장 30초 대처",
+  "short_name": "싹다대피",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ko",
+  "background_color": "#F6F6F4",
+  "theme_color": "#D92D20",
+  "description": "고속도로에서 사고나 고장이 났을 때 대피 순서, 신고할 위치 문장, 긴급 전화를 안내합니다.",
+  "categories": ["travel", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

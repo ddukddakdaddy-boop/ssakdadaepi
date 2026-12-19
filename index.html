@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>싹다대피 - 고속도로 사고·고장 30초 대처</title>
+<meta name="description" content="고속도로에서 사고나 고장이 났을 때 대피 순서, 신고할 위치 문장, 긴급 전화를 한 화면에서 안내합니다.">
+<meta name="theme-color" content="#F6F6F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M12 9v4" /> <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /> <path d="M12 16h.01" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M8 9h8" /> <path d="M8 13h6" /> <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12" /></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M8.7 10.7l6.6 -3.4" /> <path d="M8.7 13.3l6.6 3.4" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" /> <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" /> <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" /> <path d="M9.7 17l4.6 0" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" /> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 0 8" /> <path d="M17.7 5a9 9 0 0 1 0 14" /> <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" /></symbol><symbol id="i-road" viewBox="0 0 24 24"><path d="M4 19l4 -14" /> <path d="M16 5l4 14" /> <path d="M12 8v-2" /> <path d="M12 13v-2" /> <path d="M12 18v-2" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6" /></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M15 8h.01" /> <path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12" /> <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" /> <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" /> <path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M9 12l2 2l4 -4" /></symbol></svg>
+
+<!-- 첫 실행 안내 -->
+<section class="screen" id="s-consent">
+  <div class="wrap">
+    <div class="logo"><svg><use href="#i-alert-triangle"/></svg></div>
+    <h1 class="title">싹다대피</h1>
+    <p class="lead">고속도로에서 사고나 고장이 났을 때<br>30초 안에 할 일을 순서대로 알려 드려요.</p>
+    <ul class="info-list">
+      <li><svg><use href="#i-map-pin"/></svg><div><b>위치</b><span>지금 있는 노선과 km를 계산할 때만 씁니다. 휴대폰 밖으로 보내지 않아요.</span></div></li>
+      <li><svg><use href="#i-bulb"/></svg><div><b>카메라</b><span>밤에 표지판을 비출 손전등을 켤 때만 씁니다. 사진은 찍지 않아요.</span></div></li>
+      <li><svg><use href="#i-shield-check"/></svg><div><b>저장</b><span>보험사 번호 같은 설정은 이 휴대폰에만 저장됩니다.</span></div></li>
+    </ul>
+    <p class="note">이 앱은 한국도로공사·경찰청의 공식 앱이 아닙니다. 위급하면 112·119에 먼저 연락하세요. <a href="privacy.html">개인정보처리방침</a></p>
+    <button class="btn primary block" data-act="consent">동의하고 시작하기</button>
+  </div>
+</section>
+
+<!-- 홈 -->
+<section class="screen" id="s-home">
+  <header class="bar"><span class="brand">싹다대피</span><button class="icon-btn" data-go="prep" aria-label="미리 준비하기"><svg><use href="#i-settings"/></svg></button></header>
+  <div class="wrap center">
+    <button class="sos" data-act="start"><svg><use href="#i-alert-triangle"/></svg><span>사고·고장 났어요</span></button>
+    <p class="sub">누르면 할 일을 하나씩 읽어 드려요</p>
+    <button class="btn ghost" data-act="jump-where"><svg><use href="#i-map-pin"/></svg>이미 대피했어요 · 위치만 알기</button>
+  </div>
+  <div class="prep-hint" id="prep-hint" hidden>
+    <span>사고 전에 권한과 보험사 번호를 미리 준비해 두세요</span>
+    <button class="btn small" data-go="prep">준비하기</button>
+  </div>
+</section>
+
+<!-- 대피 단계 -->
+<section class="screen" id="s-steps">
+  <header class="bar"><button class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-arrow-left"/></svg></button><span class="progress" id="step-progress"></span><button class="icon-btn" data-act="speak-step" aria-label="다시 읽기"><svg><use href="#i-volume"/></svg></button></header>
+  <div class="wrap step">
+    <div class="step-num" id="step-num">1</div>
+    <h2 class="step-title" id="step-title"></h2>
+    <p class="step-desc" id="step-desc"></p>
+    <div class="step-actions" id="step-actions"></div>
+  </div>
+</section>
+
+<!-- 위치 문장 -->
+<section class="screen" id="s-where">
+  <header class="bar"><button class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-arrow-left"/></svg></button><span class="bar-title">신고할 위치</span><span class="icon-btn"></span></header>
+  <div class="wrap">
+    <p class="status" id="gps-status">위치를 찾는 중이에요…</p>
+
+    <div class="field">
+      <span class="label">노선</span>
+      <button class="select" data-go="routes"><span id="route-name">노선 고르기</span><svg><use href="#i-chevron-right"/></svg></button>
+      <div class="alts" id="route-alts"></div>
+    </div>
+
+    <div class="field">
+      <span class="label">가던 방향</span>
+      <div class="seg" id="dir-seg"></div>
+      <input id="dir-text" class="text" placeholder="어느 쪽으로 가던 중이었나요? 예: 일산" hidden>
+    </div>
+
+    <div class="field">
+      <span class="label">녹색 표지판 숫자 <button class="link" data-act="photo">실제 모습 보기</button></span>
+      <p class="hint">가드레일 밖에서 앞이나 뒤를 보세요. 100m마다 있어요. 도로 쪽으로 다가가지 마세요.</p>
+      <div class="sign-input">
+        <div class="sign">
+          <input id="km-int" inputmode="numeric" maxlength="3" aria-label="녹색 칸 숫자" placeholder="235">
+          <div class="sign-dec"><span>.</span><input id="km-dec" inputmode="numeric" maxlength="1" aria-label="흰 칸 숫자" placeholder="4"></div>
+        </div>
+        <button class="torch" id="torch" data-act="torch" aria-label="손전등"><svg><use href="#i-bulb"/></svg><span>손전등</span></button>
+      </div>
+      <p class="est" id="est-note" hidden></p>
+    </div>
+
+    <div class="sentence" id="sentence" aria-live="polite"></div>
+    <button class="btn primary block" data-go="call"><svg><use href="#i-phone"/></svg>이 문장으로 신고하기</button>
+  </div>
+</section>
+
+<!-- 노선 고르기 -->
+<section class="screen" id="s-routes">
+  <header class="bar"><button class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-arrow-left"/></svg></button><span class="bar-title">노선 고르기</span><span class="icon-btn"></span></header>
+  <div class="wrap">
+    <input id="route-q" class="text" placeholder="노선 이름 검색 (예: 경부)" autocomplete="off">
+    <ul class="list" id="route-list"></ul>
+  </div>
+</section>
+
+<!-- 바로 걸기 -->
+<section class="screen" id="s-call">
+  <header class="bar"><button class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-arrow-left"/></svg></button><span class="bar-title">바로 걸기</span><span class="icon-btn"></span></header>
+  <div class="wrap">
+    <div class="sentence small" id="sentence2"></div>
+    <p class="hint center">스피커폰으로 걸고 이 문장을 그대로 읽으세요. 통화 중에도 앱으로 돌아오면 보여요.</p>
+    <a class="call" href="tel:112"><div><b>112 경찰</b><span>사고·도로 위 위험</span></div><svg><use href="#i-phone"/></svg></a>
+    <a class="call" href="tel:119"><div><b>119</b><span>부상·화재·구조</span></div><svg><use href="#i-phone"/></svg></a>
+    <a class="call" href="tel:15882504"><div><b>1588-2504 도로공사</b><span>가까운 톨게이트·휴게소·졸음쉼터까지 무료 견인 · 24시간</span><em>민자고속도로는 운영사 콜센터로 안내될 수 있어요</em></div><svg><use href="#i-phone"/></svg></a>
+    <a class="call" id="ins-call" href="#"><div><b id="ins-name">내 보험 긴급출동</b><span id="ins-sub">안전지대에서 정비소까지</span></div><svg><use href="#i-phone"/></svg></a>
+    <div class="row2">
+      <button class="btn" data-act="sms"><svg><use href="#i-message"/></svg>문자로 신고</button>
+      <button class="btn" data-act="share"><svg><use href="#i-share"/></svg>가족에게 알리기</button>
+    </div>
+    <button class="btn ghost block" data-go="after">대피한 뒤 할 일 보기<svg><use href="#i-chevron-right"/></svg></button>
+  </div>
+</section>
+
+<!-- 대피 후 -->
+<section class="screen" id="s-after">
+  <header class="bar"><button class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-arrow-left"/></svg></button><span class="bar-title">대피한 뒤 할 일</span><span class="icon-btn"></span></header>
+  <div class="wrap">
+    <ul class="check" id="after-list">
+      <li><b>차로 돌아가지 마세요</b><span>물건을 챙기거나 차 상태를 보러 도로 쪽으로 가지 않아요.</span></li>
+      <li><b>사진은 가드레일 밖에서만</b><span>파손 부위·번호판은 안전할 때, 멀리서 찍어도 충분해요.</span></li>
+      <li><b>블랙박스 영상 지키기</b><span>영상이 덮어써지지 않게 보관해 두세요.</span></li>
+      <li><b>견인은 두 단계로</b><span>안전지대까지는 도로공사 무료 견인, 그다음 정비소까지는 내 보험 긴급출동을 불러요.</span></li>
+      <li><b>부르지 않은 견인차가 오면</b><span>요금을 먼저 확인하세요. 요금 분쟁은 1372 소비자상담센터에 상담할 수 있어요.</span></li>
+    </ul>
+    <button class="btn block" data-act="home">처음으로</button>
+  </div>
+</section>
+
+<!-- 미리 준비하기 -->
+<section class="screen" id="s-prep">
+  <header class="bar"><button class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-arrow-left"/></svg></button><span class="bar-title">미리 준비하기</span><span class="icon-btn"></span></header>
+  <div class="wrap">
+    <p class="hint">사고 순간에 권한 창이 뜨면 당황하기 쉬워요. 지금 미리 허용해 두세요.</p>
+    <div class="card">
+      <div class="perm"><svg><use href="#i-map-pin"/></svg><div><b>위치</b><span id="perm-geo">확인 중</span></div><button class="btn small" data-act="perm-geo">허용</button></div>
+      <div class="perm"><svg><use href="#i-bulb"/></svg><div><b>손전등(카메라)</b><span id="perm-cam">확인 중</span></div><button class="btn small" data-act="perm-cam">허용</button></div>
+      <div class="perm"><svg><use href="#i-volume"/></svg><div><b>음성 안내</b><span id="voice-state">들어 보고 소리를 확인하세요</span></div><button class="btn small" data-act="voice-test">듣기</button></div>
+    </div>
+    <div class="card">
+      <b class="card-title">내 보험 긴급출동</b>
+      <input id="ins-name-in" class="text" placeholder="보험사 이름 (예: ○○화재)">
+      <input id="ins-tel-in" class="text" inputmode="tel" placeholder="긴급출동 번호 (보험증권·앱에서 확인)">
+      <label class="switch"><input type="checkbox" id="voice-on" checked><span>대피 안내 읽어 주기</span></label>
+      <button class="btn primary block" data-act="save-prep">저장</button>
+    </div>
+    <div class="about">
+      <p>위치 계산 데이터: 국가교통정보센터 CCTV 위치와 한국도로공사 이정 정보를 가공했습니다. 자동 km는 추정값이라 표지판 숫자가 기준입니다. <span id="data-date"></span></p>
+      <p>무료 견인 안내 출처: 한국도로공사 콜센터 1588-2504 공개 안내. 조건은 바뀔 수 있어요.</p>
+      <p>이 앱은 한국도로공사·경찰청의 공식 앱이 아닙니다. · <a href="privacy.html">개인정보처리방침</a> · <span id="app-ver"></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 표지판 사진 -->
+<div class="sheet-bg" id="photo-sheet" hidden>
+  <div class="sheet">
+    <img src="sign-photo.webp" alt="고속도로 갓길 방호벽 위 이정 표지판. 녹색 칸에 235, 흰 칸에 .4라고 적혀 있다" width="720" height="645">
+    <p>위 녹색 숫자와 아래 흰 숫자를 합쳐서 읽어요. 이 표지판은 <b>235.4km</b>입니다. 밤에는 방호벽 위가 어두우니 손전등으로 비춰 보세요.</p>
+    <button class="btn block" data-back>닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
