@@ -1,5 +1,5 @@
 // 네트워크 우선 + 1.5초 안에 응답이 없으면 저장본 사용 (터널·산간에서도 바로 열리게)
-const CACHE = "daepi-v1.0.1";
+const CACHE = "daepi-v1.0.2";
 const CORE = ["./", "index.html", "style.css", "app.js", "geo.js", "routes.json", "sign-photo.webp",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.png", "privacy.html"];
 
