@@ -1,7 +1,7 @@
 // 네트워크 우선 + 1.5초 안에 응답이 없으면 저장본 사용 (터널·산간에서도 바로 열리게)
-const CACHE = "daepi-v1.0.5";
+const CACHE = "daepi-v1.0.6";
 const CORE = ["./", "index.html", "style.css", "app.js", "geo.js", "routes.json", "sign-photo.webp",
-  "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.png", "privacy.html"];
+  "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.png", "icon.svg", "privacy.html"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

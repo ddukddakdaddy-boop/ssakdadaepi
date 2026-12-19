@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
@@ -19,7 +20,7 @@
 <!-- 첫 실행 안내 -->
 <section class="screen" id="s-consent">
   <div class="wrap">
-    <div class="logo"><svg><use href="#i-alert-triangle"/></svg></div>
+    <img class="logo" src="icon-192.png" width="72" height="72" alt="">
     <h1 class="title">싹다대피</h1>
     <p class="lead">고속도로에서 사고나 고장이 났을 때<br>30초 안에 할 일을 순서대로 알려 드려요.</p>
     <ul class="info-list">
@@ -34,7 +35,7 @@
 
 <!-- 홈 -->
 <section class="screen" id="s-home">
-  <header class="bar"><span class="brand">싹다대피</span><button class="icon-btn" data-go="prep" aria-label="미리 준비하기"><svg><use href="#i-settings"/></svg></button></header>
+  <header class="bar"><span class="brand"><img src="icon-192.png" width="26" height="26" alt="">싹다대피</span><button class="icon-btn" data-go="prep" aria-label="미리 준비하기"><svg><use href="#i-settings"/></svg></button></header>
   <div class="wrap center">
     <button class="sos" data-act="start"><svg><use href="#i-alert-triangle"/></svg><span>사고·고장 났어요</span></button>
     <p class="sub">누르면 할 일을 하나씩 읽어 드려요</p>
