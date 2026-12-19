@@ -1,5 +1,5 @@
 "use strict";
-const VERSION = "1.0.6";
+const VERSION = "1.0.7";
 const DATA_DATE = "2026-12";
 const $ = id => document.getElementById(id);
 const store = {
@@ -33,7 +33,7 @@ function show(name) {
   if (name === "call") renderCall();
   if (name === "prep") renderPrep();
   if (name === "routes") renderRoutes();
-  if (name === "home") $("prep-hint").hidden = !!store.get("prepped");
+  if (name === "home") { $("prep-hint").hidden = !!store.get("prepped"); homeWhere(); }
   window.scrollTo(0, 0);
 }
 let depth = 0;
@@ -269,11 +269,31 @@ async function renderPrep() {
 }
 function setPerm(id, text, good) { $(id).textContent = text; $(id).classList.toggle("good", good); }
 
+// ---------- 홈: 지금 고속도로 위인지 (권한이 이미 있을 때만, 새 권한 창은 띄우지 않음) ----------
+async function homeWhere() {
+  const el = $("here");
+  if ((await permState("geolocation")) !== "granted") return;
+  navigator.geolocation.getCurrentPosition(async pos => {
+    const { latitude: lat, longitude: lng, accuracy } = pos.coords;
+    if (accuracy > 300) return;
+    const c = Geo.locate(await loadData(), lat, lng, 0.3);
+    el.hidden = false;
+    el.classList.toggle("on", !!c.length);
+    el.innerHTML = c.length
+      ? `<svg><use href="#i-road"/></svg><span>지금 <b>${esc(c[0].route)}</b> 위에 있어요</span>`
+      : `<svg><use href="#i-map-pin"/></svg><span>지금은 고속도로가 아니에요 · 일반 도로에서는 112·119로 신고하세요</span>`;
+  }, () => {}, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+}
+
 // ---------- 화면 켜 두기 ----------
 async function keepAwake() {
   try { if ("wakeLock" in navigator && !S.wake) S.wake = await navigator.wakeLock.request("screen"); } catch {}
 }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.wake) { S.wake = null; keepAwake(); } });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  if (S.wake) { S.wake = null; keepAwake(); }
+  if ($("s-home").classList.contains("on")) homeWhere();
+});
 
 // ---------- 이벤트 ----------
 document.addEventListener("click", async e => {

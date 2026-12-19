@@ -35,9 +35,10 @@
 
 <!-- 홈 -->
 <section class="screen" id="s-home">
-  <header class="bar"><span class="brand"><img src="icon-192.png" width="26" height="26" alt="">싹다대피</span><button class="icon-btn" data-go="prep" aria-label="미리 준비하기"><svg><use href="#i-settings"/></svg></button></header>
+  <header class="bar"><span class="brand"><img src="icon-192.png" width="26" height="26" alt="">싹다대피<em class="badge">고속도로 전용</em></span><button class="icon-btn" data-go="prep" aria-label="미리 준비하기"><svg><use href="#i-settings"/></svg></button></header>
   <div class="wrap center">
-    <button class="sos" data-act="start"><svg><use href="#i-alert-triangle"/></svg><span>사고·고장 났어요</span></button>
+    <p class="here" id="here" hidden></p>
+    <button class="sos" data-act="start"><svg><use href="#i-alert-triangle"/></svg><small>고속도로에서</small><span>사고·고장 났어요</span></button>
     <p class="sub">누르면 할 일을 하나씩 읽어 드려요</p>
     <button class="btn jump" data-act="jump-where"><svg><use href="#i-map-pin"/></svg><span>이미 대피했어요<b>위치만 알리기</b></span></button>
   </div>
