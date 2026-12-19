@@ -1,5 +1,5 @@
 "use strict";
-const VERSION = "1.0.8";
+const VERSION = "1.0.9";
 const DATA_DATE = "2026-12";
 const $ = id => document.getElementById(id);
 const store = {

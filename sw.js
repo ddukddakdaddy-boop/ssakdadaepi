@@ -1,5 +1,5 @@
 // 네트워크 우선 + 1.5초 안에 응답이 없으면 저장본 사용 (터널·산간에서도 바로 열리게)
-const CACHE = "daepi-v1.0.8";
+const CACHE = "daepi-v1.0.9";
 const CORE = ["./", "index.html", "style.css", "app.js", "geo.js", "routes.json", "sign-photo.webp",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.png", "icon.svg", "privacy.html"];
 
@@ -14,6 +14,7 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.hostname === "stats.ddukddakdaddy.com") return; // 통계는 저장본을 쓰지 않음
   if (url.origin !== location.origin) {
     // 글꼴 등 외부 파일: 저장본 우선
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
