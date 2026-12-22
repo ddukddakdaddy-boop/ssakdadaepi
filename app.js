@@ -1,5 +1,5 @@
 "use strict";
-const VERSION = "1.0.9";
+const VERSION = "1.1.0";
 const DATA_DATE = "2026-12";
 const $ = id => document.getElementById(id);
 const store = {
@@ -9,18 +9,51 @@ const store = {
 
 const STEPS = [
   { title: "비상등을 켜세요", desc: "뒤에서 오는 차가 멀리서도 알아보게 합니다.", say: "비상등을 켜세요.",
-    actions: [["다음", "next", "primary"]] },
-  { title: "차가 움직이면\n갓길로 옮기세요", desc: "갓길이나 가까운 졸음쉼터·휴게소 같은 안전지대로 옮겨요. 차가 안 움직이면 그대로 두세요.",
+    actions: [["켰어요", "next", "primary"]] },
+  { title: "차가 움직이면\n갓길로 옮기세요", desc: "가까운 졸음쉼터·휴게소도 좋아요. 차가 안 움직이면 그대로 두세요.",
     say: "차가 움직이면 갓길이나 가까운 안전지대로 옮기세요. 차가 안 움직이면 그대로 두세요.",
     actions: [["옮겼어요", "next", "primary"], ["차가 안 움직여요", "next", ""]] },
   { title: "트렁크를 열어 두세요", desc: "멈춘 차라는 걸 뒤차가 알아보기 쉬워져요.", say: "트렁크를 열어 두세요.",
-    actions: [["다음", "next", "primary"]] },
-  { title: "가드레일 밖으로\n나가세요", desc: "동승자와 함께 나가요. 차 근처나 갓길에 서 있지 마세요. 차보다 뒤쪽, 가드레일 너머가 안전해요.",
+    actions: [["열었어요", "next", "primary"]] },
+  { title: "가드레일 밖으로\n나가세요", desc: "동승자와 함께, 차보다 뒤쪽으로 가세요. 차 근처나 갓길에 서 있지 마세요.",
     say: "가드레일 밖으로 나가세요. 차 근처나 갓길에 서 있지 마세요.",
     actions: [["대피했어요", "done", "ok"]] },
 ];
 
 const S = { kind: "", hurt: "", data: null, step: 0, route: null, dir: "", fix: null, torch: null, wake: null, est: false };
+
+// ---------- 움직이는 장면: scene/{이름}_{day|night} ----------
+// 정지 그림(webp)을 먼저 깔고, 영상은 통째로 받아진 뒤에 얹는다. 영상이 없거나 안 나와도 그림만으로 뜻이 통한다
+let sky = document.documentElement.dataset.sky;
+const clips = {};
+const clip = key => clips[key] = clips[key] || fetch(`scene/${key}.mp4`).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b)).catch(() => { delete clips[key]; return null; });
+async function playScene(box, name) {
+  const key = `${name}_${sky}`;
+  if (box.dataset.key === key) { const v = box.querySelector("video"); if (v && v.paused) v.play().catch(() => {}); return; }
+  box.dataset.key = key;
+  box.style.backgroundImage = `url(scene/${key}.webp)`;
+  box.replaceChildren();
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const src = await clip(key);
+  if (!src || box.dataset.key !== key) return; // 그사이 다음 단계로 넘어갔으면 버림
+  const v = document.createElement("video");
+  v.muted = v.loop = v.playsInline = v.autoplay = true;
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+  v.onplaying = () => v.classList.add("on");
+  v.src = src; box.replaceChildren(v);
+  v.play().catch(() => {});
+}
+function applySky() {
+  const next = skyAt(new Date()), changed = next !== document.documentElement.dataset.sky;
+  sky = document.documentElement.dataset.sky = next;
+  document.querySelector("meta[name=theme-color]").content = sky === "night" ? "#0d1525" : "#f3f0e6";
+  if (changed) refreshScenes();
+}
+function refreshScenes() {
+  document.querySelectorAll(".screen.on [data-scene]").forEach(b => playScene(b, b.dataset.scene));
+  if ($("s-steps").classList.contains("on")) playScene($("step-scene"), "s" + (S.step + 1));
+  $("sign-stage").style.backgroundImage = `url(scene/s4_${sky}.webp)`;
+}
 
 // ---------- 화면 전환 (뒤로가기 = 이전 화면) ----------
 function show(name) {
@@ -34,11 +67,14 @@ function show(name) {
   if (name === "prep") renderPrep();
   if (name === "routes") renderRoutes();
   if (name === "home") { $("prep-hint").hidden = !!store.get("prepped"); homeWhere(); }
+  refreshScenes();
+  // 화면 밖 영상은 멈춰 배터리를 아낀다
+  document.querySelectorAll(".screen:not(.on) video").forEach(v => v.pause());
   window.scrollTo(0, 0);
 }
 let depth = 0;
 function go(name) { history.pushState({ s: name, i: ++depth }, ""); show(name); }
-window.addEventListener("popstate", e => { depth = (e.state && e.state.i) || 0; show((e.state && e.state.s) || home()); });
+window.addEventListener("popstate", e => { depth = (e.state && e.state.i) || 0; if (e.state && e.state.s === "steps") S.step = e.state.n || 0; else if (window.speechSynthesis) speechSynthesis.cancel(); show((e.state && e.state.s) || home()); });
 const home = () => (store.get("consent") ? "home" : "consent");
 
 function toast(msg, ms = 2200) {
@@ -60,8 +96,8 @@ function speak(text) {
 // ---------- 대피 단계 ----------
 function renderStep() {
   const st = STEPS[S.step];
-  $("step-progress").textContent = `${S.step + 1} / ${STEPS.length}`;
-  $("step-num").textContent = S.step + 1;
+  $("step-progress").setAttribute("aria-label", `${STEPS.length}단계 중 ${S.step + 1}단계`);
+  [...$("step-progress").children].forEach((e, i) => e.classList.toggle("on", i <= S.step));
   $("step-title").innerText = st.title;
   $("step-desc").textContent = st.desc;
   $("step-actions").replaceChildren(...st.actions.map(([label, act, cls]) => {
@@ -72,7 +108,7 @@ function renderStep() {
   speak(st.say);
 }
 function stepNext() {
-  if (S.step < STEPS.length - 1) { S.step++; history.replaceState({ s: "steps", i: depth }, ""); renderStep(); }
+  if (S.step < STEPS.length - 1) { S.step++; history.pushState({ s: "steps", i: ++depth, n: S.step }, ""); renderStep(); refreshScenes(); }
 }
 
 // ---------- 위치 ----------
@@ -226,7 +262,7 @@ function renderCall() {
   const ins = store.get("ins") || {};
   const a = $("ins-call");
   if (ins.tel) {
-    a.href = "tel:" + ins.tel.replace(/[^\d+]/g, "");
+    a.href = "tel:" + ins.tel.replace(/[^\d+]/g, ""); delete a.dataset.go;
     $("ins-name").textContent = (ins.name || "내 보험") + " 긴급출동";
     $("ins-sub").textContent = "안전지대에서 정비소까지 · " + ins.tel;
   } else {
@@ -291,6 +327,7 @@ async function keepAwake() {
 }
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;
+  applySky(); refreshScenes();
   if (S.wake) { S.wake = null; keepAwake(); }
   if ($("s-home").classList.contains("on")) homeWhere();
 });
@@ -347,5 +384,10 @@ $("dir-text").addEventListener("input", sentence);
 // ---------- 시작 ----------
 history.replaceState({ s: home(), i: 0 }, "");
 show(home());
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+applySky();
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+  // 화면이 다 뜬 뒤, 장면 파일을 미리 저장해 통신이 안 되는 곳에서도 나오게 한다
+  navigator.serviceWorker.ready.then(r => setTimeout(() => r.active && r.active.postMessage("scenes"), 3000));
+}
 if ("speechSynthesis" in window) speechSynthesis.getVoices();

@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>싹다대피 - 고속도로 사고·고장 30초 대처</title>
 <meta name="description" content="고속도로에서 사고나 고장이 났을 때 대피 순서, 신고할 위치 문장, 긴급 전화를 한 화면에서 안내합니다.">
-<meta name="theme-color" content="#F6F6F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d1525">
+<script>
+/* 낮·밤: 해 뜨고 지는 시각(한반도 중부 근사식)에 맞춘다. 화면이 그려지기 전에 정해 번쩍임이 없다 */
+function skyAt(d) {
+  const n = (d - new Date(d.getFullYear(), 0, 0)) / 864e5, b = 2 * Math.PI * (n - 81) / 364, dec = .409 * Math.sin(2 * Math.PI * (n - 80) / 365);
+  const noon = 12.49 - (9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)) / 60, half = Math.acos(-Math.tan(.64) * Math.tan(dec)) * 12 / Math.PI;
+  const h = d.getHours() + d.getMinutes() / 60;
+  return h > noon - half && h < noon + half ? "day" : "night";
+}
+document.documentElement.dataset.sky = skyAt(new Date());
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -20,7 +29,8 @@
 
 <!-- 첫 실행 안내 -->
 <section class="screen" id="s-consent">
-  <div class="wrap">
+  <div class="scene short" data-scene="home"></div>
+  <div class="wrap intro">
     <img class="logo" src="icon-192.png" width="72" height="72" alt="">
     <h1 class="title">싹다대피</h1>
     <p class="lead">고속도로에서 사고나 고장이 났을 때<br>30초 안에 할 일을 순서대로 알려 드려요.</p>
@@ -36,61 +46,52 @@
 
 <!-- 홈 -->
 <section class="screen" id="s-home">
-  <header class="bar"><span class="brand"><img src="icon-192.png" width="26" height="26" alt="">싹다대피<em class="badge">고속도로 전용</em></span><button class="icon-btn" data-go="prep" aria-label="미리 준비하기"><svg><use href="#i-settings"/></svg></button></header>
-  <div class="wrap center">
+  <div class="scene" data-scene="home"></div>
+  <header class="home-top">
+    <div class="row"><span class="brand"><img src="icon-192.png" width="28" height="28" alt="">싹다대피<em class="badge">고속도로 전용</em></span><button class="round" data-go="prep" aria-label="미리 준비하기"><svg><use href="#i-settings"/></svg></button></div>
+    <h1>차는 갓길에,<br>사람은 가드레일 밖에</h1>
+    <button class="prep-hint" id="prep-hint" data-go="prep" hidden>위치 권한과 보험사 번호, 미리 준비하기<svg><use href="#i-chevron-right"/></svg></button>
+  </header>
+  <div class="home-act">
     <p class="here" id="here" hidden></p>
-    <button class="sos" data-act="start"><svg><use href="#i-alert-triangle"/></svg><small>고속도로에서</small><span>사고·고장 났어요</span></button>
-    <p class="sub">누르면 할 일을 하나씩 읽어 드려요</p>
-    <button class="btn jump" data-act="jump-where"><svg><use href="#i-map-pin"/></svg><span>이미 대피했어요<b>위치만 알리기</b></span></button>
-  </div>
-  <div class="prep-hint" id="prep-hint" hidden>
-    <span>사고 전에 권한과 보험사 번호를 미리 준비해 두세요</span>
-    <button class="btn small" data-go="prep">준비하기</button>
+    <button class="sos" data-act="start"><span class="hazard"><i></i><svg viewBox="0 0 100 100"><path d="M50 14L89 83H11Z"/><path d="M50 43L64 68H36Z" stroke-width="5"/></svg></span><span><small>고속도로에서</small><b>사고·고장<br>났어요</b></span></button>
+    <button class="btn block jump" data-act="jump-where"><svg><use href="#i-map-pin"/></svg>이미 대피했어요 · 위치만 알리기</button>
   </div>
 </section>
 
 <!-- 대피 단계 -->
 <section class="screen" id="s-steps">
-  <header class="bar"><button class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-arrow-left"/></svg></button><span class="progress" id="step-progress"></span><button class="icon-btn" data-act="speak-step" aria-label="다시 읽기"><svg><use href="#i-volume"/></svg></button></header>
-  <div class="wrap step">
-    <div class="step-num" id="step-num">1</div>
+  <div class="scene half" id="step-scene"></div>
+  <div class="over"><button class="round" data-back aria-label="뒤로"><svg><use href="#i-arrow-left"/></svg></button><button class="round" data-act="speak-step" aria-label="다시 읽기"><svg><use href="#i-volume"/></svg></button></div>
+  <div class="lane" id="step-progress" role="img"><i></i><i></i><i></i><i></i></div>
+  <div class="step" aria-live="polite">
     <h2 class="step-title" id="step-title"></h2>
     <p class="step-desc" id="step-desc"></p>
-    <div class="step-actions" id="step-actions"></div>
   </div>
+  <div class="step-actions" id="step-actions"></div>
 </section>
 
 <!-- 위치 문장 -->
 <section class="screen" id="s-where">
   <header class="bar"><button class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-arrow-left"/></svg></button><span class="bar-title">신고할 위치</span><span class="icon-btn"></span></header>
   <div class="wrap">
-    <p class="status" id="gps-status">위치를 찾는 중이에요…</p>
-
-    <div class="field">
-      <span class="label">노선</span>
-      <button class="select" data-go="routes"><span id="route-name">노선 고르기</span><svg><use href="#i-chevron-right"/></svg></button>
-      <div class="alts" id="route-alts"></div>
-    </div>
-
-    <div class="field">
-      <span class="label">가던 방향</span>
-      <div class="seg" id="dir-seg"></div>
-      <input id="dir-text" class="text" placeholder="어느 쪽으로 가던 중이었나요? 예: 일산" hidden>
-    </div>
-
-    <div class="field">
-      <span class="label">녹색 표지판 숫자 <button class="link" data-act="photo">실제 모습 보기</button></span>
-      <p class="hint">가드레일 밖에서 앞이나 뒤를 보세요. 100m마다 있어요. 도로 쪽으로 다가가지 마세요.</p>
-      <div class="sign-input">
-        <div class="sign">
-          <input id="km-int" inputmode="numeric" maxlength="3" aria-label="녹색 칸 숫자" placeholder="235">
-          <div class="sign-dec"><span>.</span><input id="km-dec" inputmode="numeric" maxlength="1" aria-label="흰 칸 숫자" placeholder="4"></div>
-        </div>
-        <button class="torch" id="torch" data-act="torch" aria-label="손전등"><svg><use href="#i-bulb"/></svg><span>손전등</span></button>
+    <div class="sign-stage" id="sign-stage">
+      <div class="sign">
+        <input id="km-int" inputmode="numeric" maxlength="3" aria-label="녹색 칸 숫자" placeholder="235">
+        <div class="sign-dec"><span>.</span><input id="km-dec" inputmode="numeric" maxlength="1" aria-label="흰 칸 숫자" placeholder="4"></div>
       </div>
-      <p class="est" id="est-note" hidden></p>
+      <button class="torch" id="torch" data-act="torch" aria-label="손전등"><svg><use href="#i-bulb"/></svg><span>손전등</span></button>
     </div>
-
+    <p class="est" id="est-note" hidden></p>
+    <p class="hint">가드레일 밖에서 앞이나 뒤를 보면 100m마다 있어요. 도로 쪽으로 다가가지 마세요. <button class="link" data-act="photo">실제 모습 보기</button></p>
+    <p class="status" id="gps-status">위치를 찾는 중이에요…</p>
+    <button class="select" data-go="routes"><span id="route-name">노선 고르기</span><svg><use href="#i-chevron-right"/></svg></button>
+    <div class="alts" id="route-alts"></div>
+    <div class="seg" id="dir-seg" role="group" aria-label="가던 방향"></div>
+    <input id="dir-text" class="text" placeholder="어느 쪽으로 가던 중이었나요? 예: 일산" hidden>
+  </div>
+  <div class="dock">
+    <small>이렇게 말하세요</small>
     <div class="sentence" id="sentence" aria-live="polite"></div>
     <button class="btn primary block" data-go="call"><svg><use href="#i-phone"/></svg>전화·문자로 신고하기</button>
   </div>
@@ -109,12 +110,13 @@
 <section class="screen" id="s-call">
   <header class="bar"><button class="icon-btn" data-back aria-label="뒤로"><svg><use href="#i-arrow-left"/></svg></button><span class="bar-title">바로 걸기</span><span class="icon-btn"></span></header>
   <div class="wrap">
-    <div class="sentence small" id="sentence2"></div>
-    <p class="hint center">스피커폰으로 걸고 이 문장을 그대로 읽으세요. 통화 중에도 앱으로 돌아오면 보여요.</p>
-    <a class="call" href="tel:112"><div><b>112 경찰</b><span>사고·도로 위 위험</span></div><svg><use href="#i-phone"/></svg></a>
-    <a class="call" href="tel:119"><div><b>119</b><span>부상·화재·구조</span></div><svg><use href="#i-phone"/></svg></a>
-    <a class="call" href="tel:15882504"><div><b>1588-2504 도로공사</b><span>가까운 톨게이트·휴게소·졸음쉼터까지 무료 견인 · 24시간</span><em>민자고속도로는 운영사 콜센터로 안내될 수 있어요</em></div><svg><use href="#i-phone"/></svg></a>
-    <a class="call" id="ins-call" href="#"><div><b id="ins-name">내 보험 긴급출동</b><span id="ins-sub">안전지대에서 정비소까지</span></div><svg><use href="#i-phone"/></svg></a>
+    <div class="say"><small>스피커폰으로 걸고 그대로 읽으세요</small><div class="sentence" id="sentence2"></div></div>
+    <div class="big2">
+      <a class="big" href="tel:112"><svg><use href="#i-phone"/></svg><div><b>112</b><span>사고·도로 위 위험</span></div></a>
+      <a class="big" href="tel:119"><svg><use href="#i-phone"/></svg><div><b>119</b><span>부상·화재·구조</span></div></a>
+    </div>
+    <a class="call" href="tel:15882504"><svg class="lead-ic"><use href="#i-truck"/></svg><div><b>1588-2504 도로공사</b><span>가까운 톨게이트·휴게소·졸음쉼터까지 무료 견인 · 24시간</span><em>민자고속도로는 운영사 콜센터로 안내될 수 있어요</em></div><svg><use href="#i-phone"/></svg></a>
+    <a class="call" id="ins-call" href="#"><svg class="lead-ic"><use href="#i-shield-check"/></svg><div><b id="ins-name">내 보험 긴급출동</b><span id="ins-sub">안전지대에서 정비소까지</span></div><svg><use href="#i-phone"/></svg></a>
     <div class="card sms-card">
       <b class="card-title">말로 하기 어려우면 112 문자 신고</b>
       <div class="chips" data-key="kind"><span>상황</span><button data-act="chip" data-v="사고">사고</button><button data-act="chip" data-v="고장">고장</button></div>

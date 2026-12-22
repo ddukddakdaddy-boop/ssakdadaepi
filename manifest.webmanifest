@@ -7,8 +7,8 @@
   "display": "standalone",
   "orientation": "portrait",
   "lang": "ko",
-  "background_color": "#F6F6F4",
-  "theme_color": "#D92D20",
+  "background_color": "#0D1525",
+  "theme_color": "#0D1525",
   "description": "고속도로에서 사고나 고장이 났을 때 대피 순서, 신고할 위치 문장, 긴급 전화를 안내합니다.",
   "categories": ["travel", "utilities"],
   "icons": [
