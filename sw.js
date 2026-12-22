@@ -1,10 +1,10 @@
 // 네트워크 우선 + 1.5초 안에 응답이 없으면 저장본 사용 (터널·산간에서도 바로 열리게)
-const CACHE = "daepi-v1.1.0";
+const CACHE = "daepi-v1.1.1";
 // 움직이는 장면(약 2MB)은 따로 둔다: 앱을 고칠 때마다 다시 받지 않게. 장면을 바꾸면 번호를 올린다
 const SCENES = "daepi-scene-1";
 const CLIPS = ["home", "s1", "s2", "s3", "s4"].flatMap(n => ["day", "night"].flatMap(k => [`scene/${n}_${k}.webp`, `scene/${n}_${k}.mp4`])).sort((a, b) => a.endsWith("mp4") - b.endsWith("mp4"));
 const CORE = ["./", "index.html", "style.css", "app.js", "geo.js", "routes.json", "sign-photo.webp",
-  "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.png", "icon.svg", "privacy.html"];
+  "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.png", "privacy.html"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
